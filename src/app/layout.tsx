@@ -1,7 +1,6 @@
 import './globals.css';
 import type { Metadata } from 'next';
 import { Figtree, Cabin } from 'next/font/google';
-import { ApolloWrapper } from '../lib/apolloProvider';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 
@@ -30,9 +29,7 @@ export default function RootLayout({
     <html lang="en" className={`${figtree.variable} ${cabin.variable}`}>
       <body className={`flex flex-col items-center`}>
         <Header />
-        <ApolloWrapper>
-          <div className="w-full max-w-6xl sm:px-12">{children}</div>
-        </ApolloWrapper>
+        <div className="w-full max-w-6xl sm:px-12">{children}</div>
         <Footer />
       </body>
     </html>

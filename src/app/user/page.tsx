@@ -1,13 +1,12 @@
-"use client";
-
-import React, { Suspense } from "react";
-import { useSearchParams } from "next/navigation";
-import { useSuspenseQuery } from "@apollo/experimental-nextjs-app-support/ssr";
+import React from "react";
 import { gql } from "@apollo/client";
+import { getClient } from "../../lib/getClient";
 import { userQuery } from "../../query/index";
 import UserDetail from "../../components/UserDetail";
 import Repositories from "../../components/Repositories";
 import SidebarElement from "../../components/SidebarElement";
+
+// Rendered on the server so the GitHub token in getClient() never reaches the browser.
 
 interface User {
   avatarUrl: string;
@@ -36,69 +35,81 @@ const query = gql`
   ${userQuery}
 `;
 
-export default function UserPage() {
-  const searchParams = useSearchParams();
-  const login = searchParams.get("login");
-  const { data } = useSuspenseQuery<{ user: User }>(query, {
-    variables: { login },
-  });
+export default async function UserPage({
+  searchParams,
+}: {
+  searchParams: { login?: string };
+}) {
+  const login = searchParams.login;
 
-  const user = data?.user;
+  if (!login) {
+    return <div className="mt-8">No user selected.</div>;
+  }
+
+  let user: User | null = null;
+  try {
+    const { data } = await getClient().query<{ user: User | null }>({
+      query,
+      variables: { login },
+    });
+    user = data?.user ?? null;
+  } catch {
+    // GitHub answers an unknown login with a NOT_FOUND GraphQL error.
+    user = null;
+  }
 
   if (!user) {
-    return <div>Loading...</div>;
+    return <div className="mt-8">User &quot;{login}&quot; not found.</div>;
   }
 
   const { avatarUrl, followers, repositories, organizations } = user;
 
   return (
-    <Suspense fallback={<div>Loading...</div>}>
-      <div className="mt-8 flex w-full flex-col text-center shadow-custom sm:mb-8">
-        <div className="grid grid-cols-1 md:grid-cols-user">
-          <div className="flex flex-col items-center bg-lightBlue py-4">
-            <UserDetail avatarUrl={avatarUrl} login={login} />
+    <div className="mt-8 flex w-full flex-col text-center shadow-custom sm:mb-8">
+      <div className="grid grid-cols-1 md:grid-cols-user">
+        <div className="flex flex-col items-center bg-lightBlue py-4">
+          <UserDetail avatarUrl={avatarUrl} login={login} />
 
-            <section className="w-full bg-lightBlue">
-              <div className="m-4 bg-white">
-                <h3 className="text-bold border-b border-gray-500 py-4 text-2xl">
-                  Organizations
-                </h3>
-                <ul>
-                  {organizations.nodes?.map(({ id, avatarUrl, login, url }) => (
-                    <SidebarElement
-                      key={id}
-                      id={id}
-                      url={url}
-                      avatarUrl={avatarUrl}
-                      login={login}
-                    />
-                  ))}
-                </ul>
-              </div>
-            </section>
+          <section className="w-full bg-lightBlue">
+            <div className="m-4 bg-white">
+              <h3 className="text-bold border-b border-gray-500 py-4 text-2xl">
+                Organizations
+              </h3>
+              <ul>
+                {organizations.nodes?.map(({ id, avatarUrl, login, url }) => (
+                  <SidebarElement
+                    key={id}
+                    id={id}
+                    url={url}
+                    avatarUrl={avatarUrl}
+                    login={login}
+                  />
+                ))}
+              </ul>
+            </div>
+          </section>
 
-            <section className="w-full bg-lightBlue">
-              <div className="m-4 bg-white">
-                <h3 className="text-bold border-b border-gray-500 py-4 text-2xl">
-                  Followers
-                </h3>
-                <ul>
-                  {followers.nodes?.map(({ id, url, avatarUrl, login }) => (
-                    <SidebarElement
-                      key={id}
-                      id={id}
-                      url={url}
-                      avatarUrl={avatarUrl}
-                      login={login}
-                    />
-                  ))}
-                </ul>
-              </div>
-            </section>
-          </div>
-          <Repositories repositories={repositories} />
+          <section className="w-full bg-lightBlue">
+            <div className="m-4 bg-white">
+              <h3 className="text-bold border-b border-gray-500 py-4 text-2xl">
+                Followers
+              </h3>
+              <ul>
+                {followers.nodes?.map(({ id, url, avatarUrl, login }) => (
+                  <SidebarElement
+                    key={id}
+                    id={id}
+                    url={url}
+                    avatarUrl={avatarUrl}
+                    login={login}
+                  />
+                ))}
+              </ul>
+            </div>
+          </section>
         </div>
+        <Repositories repositories={repositories} />
       </div>
-    </Suspense>
+    </div>
   );
 }
