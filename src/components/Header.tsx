@@ -16,7 +16,7 @@ export default function Header() {
       </Link>
       <div className="flex flex-row items-end">
         <p className="text-xl opacity-50">Created by &nbsp; </p>
-        <Link href="/user?user=AaronMullan" className="text-xl text-a11yBlue">
+        <Link href="/user?login=AaronMullan" className="text-xl text-a11yBlue">
           Aaron Mullan
         </Link>
       </div>
