@@ -24,7 +24,7 @@ const Repositories: React.FC<RepositoriesProps> = ({ repositories }) => {
           >
             <a
               href={repo.url}
-              className="figtree.className ml-4 text-xl text-a11yBlue"
+              className="ml-4 font-figtree text-xl text-a11yBlue"
               target="_blank"
               rel="noopener noreferrer"
             >

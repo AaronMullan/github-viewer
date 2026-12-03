@@ -50,7 +50,8 @@ NEXT_PUBLIC_GITHUB_ACCESS_TOKEN=  # used by the client-side Apollo provider (use
 Then:
 
 ```bash
-yarn dev     # http://localhost:3000
-yarn test    # Jest in watch mode
+yarn dev           # http://localhost:3000
+yarn test          # Jest, run once
+yarn test:watch    # Jest in watch mode
 yarn build && yarn start
 ```
