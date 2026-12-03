@@ -4,7 +4,8 @@ Browse GitHub users, their repositories, organizations and followers through the
 
 **Live demo: [github-viewer-nine.vercel.app](https://github-viewer-nine.vercel.app)**
 
-<!-- TODO(Aaron): add a screenshot of the home page and a user detail page, e.g. docs/screenshot.png -->
+<img width="1255" height="951" alt="Screenshot 2026-12-02 at 4 40 06 PM" src="https://github.com/user-attachments/assets/92b43471-9e7c-406d-8250-ee49ebabe3ce" />
+
 
 ## Features
 
