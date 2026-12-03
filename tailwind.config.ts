@@ -13,9 +13,12 @@ const config: Config = {
         lightBlue: "#ecf9fe",
         a11yBlue: "#037FB0",
       },
+      fontFamily: {
+        figtree: ["var(--font-figtree)", "sans-serif"],
+      },
       gridTemplateColumns: {
         "auto-fit": "repeat(auto-fit, minmax(200px, 1fr))",
-        user: "1fr, 2fr",
+        user: "1fr 2fr",
       },
       boxShadow: {
         custom:
