@@ -5,6 +5,8 @@ import { userQuery } from "../../query/index";
 import UserDetail from "../../components/UserDetail";
 import Repositories from "../../components/Repositories";
 import SidebarElement from "../../components/SidebarElement";
+import RateLimited from "../../components/RateLimited";
+import { classifyGitHubError } from "../../lib/githubErrors";
 
 // Rendered on the server so the GitHub token in getClient() never reaches the browser.
 
@@ -53,9 +55,12 @@ export default async function UserPage({
       variables: { login },
     });
     user = data?.user ?? null;
-  } catch {
-    // GitHub answers an unknown login with a NOT_FOUND GraphQL error.
-    user = null;
+  } catch (error) {
+    const kind = classifyGitHubError(error);
+    if (kind === "rate_limited") return <RateLimited />;
+    // GitHub answers an unknown login with a NOT_FOUND GraphQL error. Anything
+    // else (a rejected token, an outage) goes to error.tsx.
+    if (kind !== "not_found") throw error;
   }
 
   if (!user) {
