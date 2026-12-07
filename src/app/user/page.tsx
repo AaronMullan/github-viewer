@@ -11,8 +11,12 @@ import { classifyGitHubError } from "../../lib/githubErrors";
 // Rendered on the server so the GitHub token in getClient() never reaches the browser.
 
 interface User {
+  login: string;
+  name: string | null;
+  bio: string | null;
   avatarUrl: string;
   followers: {
+    totalCount: number;
     nodes: Array<{
       id: string;
       url: string;
@@ -21,9 +25,17 @@ interface User {
     }>;
   };
   repositories: {
-    nodes: Array<any>;
+    totalCount: number;
+    nodes: Array<{
+      id: string;
+      name: string;
+      description: string | null;
+      updatedAt: string;
+      url: string;
+    }>;
   };
   organizations: {
+    totalCount: number;
     nodes: Array<{
       id: string;
       avatarUrl: string;
@@ -67,24 +79,28 @@ export default async function UserPage({
     return <div className="mt-8">User &quot;{login}&quot; not found.</div>;
   }
 
-  const { avatarUrl, followers, repositories, organizations } = user;
+  const { avatarUrl, name, bio, followers, repositories, organizations } = user;
 
   return (
     <div className="mt-8 flex w-full flex-col text-center shadow-custom sm:mb-8">
       <div className="grid grid-cols-1 md:grid-cols-user">
         <div className="flex flex-col items-center bg-lightBlue py-4">
-          <UserDetail avatarUrl={avatarUrl} login={login} />
+          <UserDetail
+            avatarUrl={avatarUrl}
+            login={user.login}
+            name={name}
+            bio={bio}
+          />
 
           <section className="w-full bg-lightBlue">
             <div className="m-4 bg-white">
               <h3 className="text-bold border-b border-gray-500 py-4 text-2xl">
-                Organizations
+                Organizations ({organizations.totalCount})
               </h3>
               <ul>
                 {organizations.nodes?.map(({ id, avatarUrl, login, url }) => (
                   <SidebarElement
                     key={id}
-                    id={id}
                     url={url}
                     avatarUrl={avatarUrl}
                     login={login}
@@ -97,16 +113,16 @@ export default async function UserPage({
           <section className="w-full bg-lightBlue">
             <div className="m-4 bg-white">
               <h3 className="text-bold border-b border-gray-500 py-4 text-2xl">
-                Followers
+                Followers ({followers.totalCount})
               </h3>
               <ul>
                 {followers.nodes?.map(({ id, url, avatarUrl, login }) => (
                   <SidebarElement
                     key={id}
-                    id={id}
                     url={url}
                     avatarUrl={avatarUrl}
                     login={login}
+                    isUser
                   />
                 ))}
               </ul>

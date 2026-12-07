@@ -1,29 +1,27 @@
 import Image from "next/image";
+import Link from "next/link";
 
 interface UserCardProps {
-  id?: string;
-  login?: string;
+  login: string;
   avatarUrl: string;
-  name?: string;
+  name?: string | null;
 }
 
-const UserCard: React.FC<UserCardProps> = ({ id, login, avatarUrl }) => {
+const UserCard: React.FC<UserCardProps> = ({ login, avatarUrl, name }) => {
   return (
-    <li
-      className="flex w-full flex-col items-center text-center shadow"
-      key={id}
-    >
-      <a href={`/user?login=${login}`}>
+    <li className="flex w-full flex-col items-center text-center shadow">
+      <Link href={{ pathname: "/user", query: { login } }}>
         <Image
           src={avatarUrl}
           width="0"
           height="0"
           sizes="100vw"
           className="w-full h-auto"
-          alt={"User Avatar"}
+          alt={`${login}'s avatar`}
         />
-        <h3 className="my-4 text-2xl">{login}</h3>
-      </a>
+        <h3 className="mt-4 text-2xl">{login}</h3>
+        <p className="mb-4 opacity-70">{name || " "}</p>
+      </Link>
     </li>
   );
 };
