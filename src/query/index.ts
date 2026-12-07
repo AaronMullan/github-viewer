@@ -41,7 +41,7 @@ export const userQuery = `query GetUserByLogin($login: String!) {
           login
         }
       }
-      repositories(first: 100, orderBy: {field: CREATED_AT, direction: DESC}) {
+      repositories(first: 100, privacy: PUBLIC, orderBy: {field: CREATED_AT, direction: DESC}) {
         totalCount
         nodes {
           id
