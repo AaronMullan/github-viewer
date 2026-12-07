@@ -4,6 +4,8 @@ import { gql } from '@apollo/client';
 import { usersQuery } from '../query/index';
 
 import UserCard from '../components/UserCard';
+import RateLimited from '../components/RateLimited';
+import { classifyGitHubError } from '../lib/githubErrors';
 
 const query = gql`
   ${usersQuery}
@@ -17,12 +19,14 @@ interface User {
 }
 
 export default async function Page() {
-  const client = getClient();
-  const { data } = await client.query({
-    query,
-  });
-
-  const users = data.search.edges;
+  let users: Array<{ node: User }>;
+  try {
+    const { data } = await getClient().query({ query });
+    users = data.search.edges;
+  } catch (error) {
+    if (classifyGitHubError(error) === 'rate_limited') return <RateLimited />;
+    throw error;
+  }
 
   return (
     <div className="my-8 py-8 shadow-custom">
