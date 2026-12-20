@@ -1,9 +1,9 @@
 import { HttpLink } from '@apollo/client';
 import {
-  NextSSRInMemoryCache,
-  NextSSRApolloClient,
-} from '@apollo/experimental-nextjs-app-support/ssr';
-import { registerApolloClient } from '@apollo/experimental-nextjs-app-support/rsc';
+  ApolloClient,
+  InMemoryCache,
+  registerApolloClient,
+} from '@apollo/experimental-nextjs-app-support';
 import { setContext } from '@apollo/client/link/context'; // Import setContext
 
 const GITHUB_API_BASE_URL = 'https://api.github.com/graphql';
@@ -33,8 +33,8 @@ export const { getClient } = registerApolloClient(() => {
 
   const link = authLink.concat(httpLink); // Combine the authLink and httpLink
 
-  return new NextSSRApolloClient({
-    cache: new NextSSRInMemoryCache(),
+  return new ApolloClient({
+    cache: new InMemoryCache(),
     link: link, // Use the combined link with authentication
   });
 });
