@@ -52,9 +52,9 @@ const query = gql`
 export default async function UserPage({
   searchParams,
 }: {
-  searchParams: { login?: string };
+  searchParams: Promise<{ login?: string }>;
 }) {
-  const login = searchParams.login;
+  const { login } = await searchParams;
 
   if (!login) {
     return <div className="mt-8">No user selected.</div>;

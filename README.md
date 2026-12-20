@@ -1,6 +1,6 @@
 # GitInsight (github-viewer)
 
-Browse GitHub users, their repositories, organizations and followers through the GitHub GraphQL API, built on the Next.js 13 App Router.
+Browse GitHub users, their repositories, organizations and followers through the GitHub GraphQL API, built on the Next.js 15 App Router.
 
 **Live demo: [github-viewer-nine.vercel.app](https://github-viewer-nine.vercel.app)**
 
@@ -17,7 +17,7 @@ Browse GitHub users, their repositories, organizations and followers through the
 
 ## How it's built
 
-- **Everything renders on the server.** The home page (`src/app/page.tsx`) and the user page (`src/app/user/page.tsx`) are both async React Server Components, and there are no client components. Both query GitHub through one Apollo client registered with `registerApolloClient` from `@apollo/experimental-nextjs-app-support/rsc` (`src/lib/getClient.ts`).
+- **Everything renders on the server.** The home page (`src/app/page.tsx`) and the user page (`src/app/user/page.tsx`) are both async React Server Components, and there are no client components. Both query GitHub through one Apollo client registered with `registerApolloClient` from `@apollo/experimental-nextjs-app-support` (`src/lib/getClient.ts`).
 - **The GitHub token never reaches the browser.** `getClient()` reads a server-only `GITHUB_ACCESS_TOKEN` (no `NEXT_PUBLIC_` prefix). A `setContext` link adds it as an `Authorization: Bearer` header and is concatenated with the `HttpLink` that points at `https://api.github.com/graphql`. The browser receives only rendered HTML.
 - **The user page reads its login from the URL.** `/user?login=<username>` takes the login from `searchParams` and runs the query server-side. A missing login, or a login GitHub can't find, renders a short message instead of the profile.
 - **Typed, parameterised queries.** `GetUserByLogin($login: String!)` (`src/query/index.ts`) fetches a user, 5 followers, 10 organizations and up to 100 repositories ordered by `CREATED_AT DESC` in a single request. The home page runs a `search(type: USER, first: 10)` query.
@@ -25,8 +25,8 @@ Browse GitHub users, their repositories, organizations and followers through the
 
 ## Tech stack
 
-- Next.js 13.4 (App Router), React 18, TypeScript
-- Apollo Client 3.8 with `@apollo/experimental-nextjs-app-support` (React Server Components), GraphQL
+- Next.js 15.5 (App Router), React 19, TypeScript
+- Apollo Client 3.13 with `@apollo/experimental-nextjs-app-support` (React Server Components), GraphQL
 - Tailwind CSS 3 (with `prettier-plugin-tailwindcss`)
 - Jest 29 and React Testing Library (smoke tests for the header and footer in `tests/`)
 
