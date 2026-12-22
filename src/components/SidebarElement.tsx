@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import { sizedAvatarUrl } from "../lib/avatar";
 import Link from "next/link";
 
 interface SidebarElementProps {
@@ -19,7 +20,13 @@ const SidebarElement: React.FC<SidebarElementProps> = ({
   const content = (
     <div className="grid lg:grid-cols-2 gap-2">
       <div className="flex items-center justify-center">
-        <Image src={avatarUrl} height={50} width={50} alt="" />
+        <Image
+          src={sizedAvatarUrl(avatarUrl, 50)}
+          height={50}
+          width={50}
+          alt=""
+          unoptimized
+        />
       </div>
       <div className="flex items-center justify-center">
         <p>{login}</p>

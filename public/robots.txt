@@ -1,0 +1,4 @@
+# User pages link to every follower and repo owner, so crawling them never ends.
+User-agent: *
+Disallow: /user
+Disallow: /_next/image

@@ -1,5 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
+import { sizedAvatarUrl } from '../lib/avatar';
 
 interface UserDetailProps {
   avatarUrl: string;
@@ -12,9 +13,10 @@ const UserDetail: React.FC<UserDetailProps> = ({ avatarUrl, login, name, bio }) 
   return (
     <>
       <Image
-        src={avatarUrl}
+        src={sizedAvatarUrl(avatarUrl, 300)}
         width={300}
         height={300}
+        unoptimized
         alt={`${login}'s avatar`}
       />
       <h2 className="mt-4 text-3xl">{name ?? login}</h2>
